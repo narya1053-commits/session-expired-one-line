@@ -1,8 +1,9 @@
 import os
 
-# One line, at most 199 characters: an expired-session notice rewritten
+# One line, 136 characters (cap 199): an expired-session notice rewritten
 # to sting anyone who has lost unsaved work to a login screen.
-LINE = "Please log in again \u2014 we deleted your unsaved draft to protect you, but we saved the wrong password you typed three times"
+# The sting: the recovery link goes to the very inbox the lockout took away.
+LINE = "Your session expired — we logged you out to protect your account, then sent the password reset link to the inbox you can no longer open."
 
 os.makedirs("/output", exist_ok=True)
 open("/output/entry.txt", "w", encoding="utf-8").write(LINE)
